@@ -1,0 +1,13 @@
+module avrolint-custom
+
+go 1.23.0
+
+require (
+	{{.AvrolintRequire}}
+{{- range .Plugins}}
+	{{.Module}} {{.Version}}
+{{- end}}
+)
+{{if .ReplaceDir}}
+replace {{.AvrolintModule}} => {{.ReplaceDir}}
+{{end}}
